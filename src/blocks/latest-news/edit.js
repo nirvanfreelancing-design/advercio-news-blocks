@@ -5,6 +5,7 @@ import {
 	TextControl,
 	ToggleControl,
 } from '@wordpress/components';
+import { useSelect } from '@wordpress/data';
 import { useEffect } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import {
@@ -18,17 +19,38 @@ import {
 } from '../../components';
 import { latestIcon } from '../../utils/icons';
 
-export default function Edit( { attributes, setAttributes } ) {
+export default function Edit( { attributes, setAttributes, clientId } ) {
 	const { layout, pagination, queryId, categories } = attributes;
+
+	// Another Latest News block with the same id (a duplicated or copied block)
+	// that comes before this one in the post.
+	const isDuplicateId = useSelect(
+		( select ) => {
+			if ( ! queryId ) {
+				return false;
+			}
+			const editor = select( 'core/block-editor' );
+			const ids = editor.getClientIdsWithDescendants();
+			const first = ids.find( ( id ) => {
+				const block = editor.getBlock( id );
+				return (
+					block?.name === 'advercio-news-blocks/latest-news' &&
+					block.attributes.queryId === queryId
+				);
+			} );
+			return !! first && first !== clientId;
+		},
+		[ queryId, clientId ]
+	);
 
 	// Each block instance needs its own page parameter (?anb-page-<id>=2).
 	useEffect( () => {
-		if ( ! queryId ) {
+		if ( ! queryId || isDuplicateId ) {
 			setAttributes( {
 				queryId: Math.floor( Math.random() * 899999 ) + 100000,
 			} );
 		}
-	}, [ queryId, setAttributes ] );
+	}, [ queryId, isDuplicateId, setAttributes ] );
 
 	return (
 		<div { ...useBlockProps() }>

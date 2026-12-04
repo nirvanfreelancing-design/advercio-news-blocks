@@ -195,6 +195,38 @@ function check( ok, label, info = '' ) {
 		'Editor: ad code is not executed in the editor'
 	);
 
+	// A duplicated Latest News block must get its own page parameter.
+	const ids = await page.evaluate( async () => {
+		const editor = window.wp.data.select( 'core/block-editor' );
+		const original = editor
+			.getBlocks()
+			.find( ( b ) => b.name === 'advercio-news-blocks/latest-news' );
+		await window.wp.data
+			.dispatch( 'core/block-editor' )
+			.duplicateBlocks( [ original.clientId ] );
+		await new Promise( ( r ) => setTimeout( r, 1000 ) );
+		return editor
+			.getBlocks()
+			.filter( ( b ) => b.name === 'advercio-news-blocks/latest-news' )
+			.map( ( b ) => b.attributes.queryId );
+	} );
+	check(
+		ids.length === 2 &&
+			ids[ 0 ] > 0 &&
+			ids[ 1 ] > 0 &&
+			ids[ 0 ] !== ids[ 1 ],
+		`Editor: duplicated Latest News gets its own page id (${ ids.join( ', ' ) })`
+	);
+	await page.evaluate( () => {
+		const editor = window.wp.data.select( 'core/block-editor' );
+		const copies = editor
+			.getBlocks()
+			.filter( ( b ) => b.name === 'advercio-news-blocks/latest-news' );
+		window.wp.data
+			.dispatch( 'core/block-editor' )
+			.removeBlocks( [ copies[ 1 ].clientId ], false );
+	} );
+
 	// Select a block and open its settings.
 	await root
 		.locator( '[data-type="advercio-news-blocks/latest-news"]' )
