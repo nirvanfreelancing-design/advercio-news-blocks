@@ -3,6 +3,11 @@
 All notable changes to Advercio News Blocks are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- The plugin ZIP no longer contains the empty JavaScript stubs (about 1 KB each) that the build creates for blocks without front-end scripts; they were never loaded.
+
 ## [1.0.0] - 2026-12-04
 
 First release.

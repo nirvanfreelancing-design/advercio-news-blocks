@@ -47,6 +47,14 @@ mkdir -p "$TARGET/build"
 	mkdir -p "$TARGET/build/$(dirname "$f")"
 	cp "$f" "$TARGET/build/$f"
 done)
+# Style-only entries compile to an empty JavaScript stub that is never loaded:
+# the shared styles (common.js) and blocks whose block.json has no viewScript.
+rm -f "$TARGET/build/common.js"
+for json in "$TARGET"/build/blocks/*/block.json; do
+	if ! grep -q '"viewScript"' "$json"; then
+		rm -f "$(dirname "$json")/frontend.js" "$(dirname "$json")/frontend.asset.php"
+	fi
+done
 
 # Production dependencies only, installed from the lock file.
 cp composer.json composer.lock "$TARGET/"
