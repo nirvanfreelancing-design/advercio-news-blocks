@@ -17,7 +17,7 @@ unless it was run.
 
 | Check | Command | Result |
 |---|---|---|
-| PHP syntax | `php -l` on every PHP file (CI: PHP 8.2, 8.3, 8.4) | Locally PHP 8.3.6: no errors (also run by `bin/build-zip.sh` on the packaged files). PHP 8.2 and 8.4 run only in CI. |
+| PHP syntax | `php -l` on every PHP file (CI: PHP 8.2, 8.3, 8.4) | Locally PHP 8.3.6: no errors (also run by `bin/build-zip.sh` on the packaged files). PHP 8.2 and 8.4: passed in GitHub Actions (first run on `main`, together with PHPCS, PHPStan and PHPUnit on 8.2 and 8.4). |
 | PHP coding standards | `vendor/bin/phpcs` (WordPress Coding Standards, PHPCompatibilityWP 8.2+) | No errors, no warnings |
 | PHP static analysis | `vendor/bin/phpstan analyse` (level 8, WordPress stubs) | No errors |
 | JavaScript lint | `npm run lint:js` | No errors |
