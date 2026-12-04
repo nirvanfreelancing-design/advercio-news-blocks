@@ -46,7 +46,7 @@ final class SettingsTest extends Test_Case {
 					'heading_font' => 'Mukta, "Noto Sans Devanagari"; } body{display:none',
 				),
 				'layout'     => array(
-					'aspect_ratio' => '99/1',
+					'aspect_ratio'   => '99/1',
 					'columns_mobile' => 'abc',
 				),
 				'unknown'    => array( 'x' => 1 ),
@@ -146,10 +146,10 @@ final class SettingsTest extends Test_Case {
 		Functions\when( 'get_option' )->justReturn( array() );
 		Filters\expectApplied( 'advercio_news_blocks_css_variables' )->once()->andReturnUsing(
 			static function ( array $vars ) {
-				$vars['--anb-extra']        = '4px';
-				$vars['--anb-bad']          = 'red;}body{display:none';
-				$vars['color']              = 'red';
-				$vars['--anb-script']       = '</style><script>';
+				$vars['--anb-extra']  = '4px';
+				$vars['--anb-bad']    = 'red;}body{display:none';
+				$vars['color']        = 'red';
+				$vars['--anb-script'] = '</style><script>';
 				return $vars;
 			}
 		);

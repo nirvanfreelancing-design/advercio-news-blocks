@@ -394,11 +394,9 @@
 
 .anb-tabs {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 0.4em;
 	margin: 0 0 var(--anb-g);
-	overflow-x: auto;
-	scrollbar-width: thin;
-	-webkit-overflow-scrolling: touch;
 }
 
 .anb-tab {

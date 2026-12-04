@@ -27,7 +27,7 @@ abstract class Test_Case extends PolyfillTestCase {
 		Functions\stubs(
 			array(
 				'wp_unslash'          => static fn( $value ) => $value,
-				'sanitize_text_field' => static fn( $value ) => trim( strip_tags( (string) $value ) ),
+				'sanitize_text_field' => static fn( $value ) => trim( preg_replace( '/<[^>]*>/', '', (string) $value ) ),
 				'sanitize_hex_color'  => static function ( $color ) {
 					return preg_match( '|^#([A-Fa-f0-9]{3}){1,2}$|', (string) $color ) ? $color : null;
 				},
@@ -56,14 +56,4 @@ abstract class Test_Case extends PolyfillTestCase {
 		Monkey\tearDown();
 		parent::tear_down();
 	}
-}
-
-/**
- * Scheme of a URL (test helper for the esc_url_raw stub).
- *
- * @param string $url URL.
- * @return string
- */
-function wp_parse_url_scheme( $url ): string {
-	return (string) parse_url( (string) $url, PHP_URL_SCHEME ); // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url
 }

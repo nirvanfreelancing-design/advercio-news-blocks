@@ -56,4 +56,8 @@
 	<rule ref="WordPress.Files.FileName">
 		<exclude-pattern>*/tests/*</exclude-pattern>
 	</rule>
+	<!-- Test doubles stand in for WordPress classes and constants. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
 </ruleset>

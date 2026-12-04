@@ -70,14 +70,19 @@ class Featured_News extends Block {
 
 		if ( 'sticky' === $source ) {
 			$sticky = Query::ids( get_option( 'sticky_posts', array() ), 50 );
-			if ( $sticky ) {
-				$posts = Query::run( $query, 1, false, array( 'post__in' => $sticky ) )['posts'];
-				if ( $posts ) {
-					return array(
-						'posts'  => $posts,
-						'source' => 'sticky',
-					);
+			$posts  = $sticky ? Query::run( $query, 1, false, array( 'post__in' => $sticky ) )['posts'] : array();
+			if ( $posts ) {
+				// Fill the remaining slides with the latest posts.
+				$missing = $count - count( $posts );
+				if ( $missing > 0 ) {
+					$query['postsToShow'] = $missing;
+					$latest               = Query::run( $query, 1, false, array( 'post__not_in' => wp_list_pluck( $posts, 'ID' ) ) )['posts'];
+					$posts                = array_merge( $posts, $latest );
 				}
+				return array(
+					'posts'  => $posts,
+					'source' => 'sticky',
+				);
 			}
 		}
 

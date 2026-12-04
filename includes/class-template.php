@@ -373,7 +373,7 @@ final class Template {
 	 */
 	public static function card( \WP_Post $post, array $display, array $opts = array() ): string {
 		$variant   = (string) ( $opts['variant'] ?? 'card' );
-		$heading   = in_array( $opts['heading'] ?? 'h3', array( 'h2', 'h3', 'h4' ), true ) ? $opts['heading'] : 'h3';
+		$heading   = self::choice( $opts['heading'] ?? 'h3', array( 'h2', 'h3', 'h4' ), 'h3' );
 		$url       = (string) get_permalink( $post );
 		$title     = get_the_title( $post );
 		$image     = ! empty( $display['showImage'] ) ? self::image( $post, (string) ( $opts['image_size'] ?? 'medium_large' ), ! empty( $opts['eager'] ), (string) ( $opts['sizes'] ?? '' ) ) : '';

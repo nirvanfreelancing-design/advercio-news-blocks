@@ -203,4 +203,14 @@
 	.anb-slider__next {
 		right: 0.75em;
 	}
+
+	/* Keep headline text clear of the arrows. */
+	.anb-slider.is-ready.has-multiple.anb-layout-overlay .anb-card--hero.has-image .anb-card__body {
+		padding-right: calc(44px + 1.5em);
+		padding-left: calc(44px + 1.5em);
+	}
+
+	.anb-slider.is-ready.has-multiple.anb-layout-split .anb-card--hero.has-image .anb-card__body {
+		padding-right: calc(44px + 1.5em);
+	}
 }

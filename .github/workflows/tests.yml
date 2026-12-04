@@ -122,7 +122,7 @@ jobs:
           grep -q '^advercio-news-blocks/vendor/yahnis-elsts/plugin-update-checker/' files.txt
           grep -q '^advercio-news-blocks/build/blocks/latest-news/block.json$' files.txt
           if grep -vE '^advercio-news-blocks/' files.txt; then echo "::error::Files outside the root folder"; exit 1; fi
-          if grep -E '^advercio-news-blocks/(src|tests|node_modules|bin|docs)/|\.map$|/(package(-lock)?\.json|composer\.(json|lock)|phpunit\.xml\.dist|phpcs\.xml\.dist)$' files.txt; then
+          if grep -E '^advercio-news-blocks/((src|tests|node_modules|bin|docs)/|(package(-lock)?\.json|composer\.(json|lock)|phpunit\.xml\.dist|phpcs\.xml\.dist|phpstan\.neon\.dist|webpack\.config\.js)$)|\.map$' files.txt; then
             echo "::error::Development files in the ZIP"; exit 1
           fi
           if grep -qE '^advercio-news-blocks/vendor/(phpunit|brain|phpstan|squizlabs|wp-coding-standards)/' files.txt; then

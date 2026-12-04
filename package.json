@@ -16,7 +16,7 @@
 	"scripts": {
 		"build": "wp-scripts build",
 		"start": "wp-scripts start",
-		"lint:js": "wp-scripts lint-js src tests/js assets/js",
+		"lint:js": "wp-scripts lint-js src tests/js tests/integration assets/js",
 		"lint:css": "wp-scripts lint-style \"src/**/*.scss\" \"assets/css/*.css\"",
 		"lint": "npm run lint:js && npm run lint:css",
 		"test:js": "wp-scripts test-unit-js --dir tests/js",

@@ -234,6 +234,14 @@ final class Admin {
 					<p><?php echo esc_html( sprintf( /* translators: %s: version. */ __( 'Version %s · Gutenberg news blocks by Advercio', 'advercio-news-blocks' ), ADVERCIO_NEWS_BLOCKS_VERSION ) ); ?></p>
 				</div>
 			</header>
+			<?php
+			/*
+			 * WordPress moves admin notices to the wp-header-end marker instead of into the header,
+			 * and custom admin pages must print Settings API messages ("Settings saved.") themselves.
+			 */
+			?>
+			<hr class="wp-header-end" />
+			<?php settings_errors(); ?>
 
 			<div class="anb-admin__grid">
 				<div class="anb-admin__main">

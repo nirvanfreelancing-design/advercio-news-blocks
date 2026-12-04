@@ -55,13 +55,3 @@ final class RestApiTest extends Test_Case {
 		$this->assertSame( array(), $a['categories'] );
 	}
 }
-
-/**
- * JSON encode helper (wp_json_encode is not loaded in unit tests).
- *
- * @param mixed $data Data.
- * @return string|false
- */
-function wp_json_encode_for_test( $data ) {
-	return json_encode( $data ); // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode
-}

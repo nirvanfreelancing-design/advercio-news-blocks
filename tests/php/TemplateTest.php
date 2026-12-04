@@ -46,13 +46,13 @@ final class TemplateTest extends Test_Case {
 	 */
 	public function url_provider(): array {
 		return array(
-			'https'           => array( ' https://vskawadh.com/news/ ', 'https://vskawadh.com/news/' ),
-			'relative'        => array( '/category/desh/', '/category/desh/' ),
-			'anchor'          => array( '#top', '#top' ),
-			'javascript'      => array( 'javascript:alert(1)', '' ),
-			'data'            => array( 'data:text/html,x', '' ),
-			'empty'           => array( '   ', '' ),
-			'not a string'    => array( 42, '' ),
+			'https'        => array( ' https://vskawadh.com/news/ ', 'https://vskawadh.com/news/' ),
+			'relative'     => array( '/category/desh/', '/category/desh/' ),
+			'anchor'       => array( '#top', '#top' ),
+			'javascript'   => array( 'javascript:alert(1)', '' ),
+			'data'         => array( 'data:text/html,x', '' ),
+			'empty'        => array( '   ', '' ),
+			'not a string' => array( 42, '' ),
 		);
 	}
 

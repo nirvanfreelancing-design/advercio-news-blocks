@@ -32,4 +32,25 @@ module.exports = [
 			'import/no-extraneous-dependencies': 'off',
 		},
 	},
+	{
+		// Node.js test scripts (Playwright); callbacks passed to page.evaluate() run in the page.
+		files: [ 'tests/integration/**/*.js' ],
+		languageOptions: {
+			globals: {
+				require: 'readonly',
+				process: 'readonly',
+				module: 'writable',
+				getComputedStyle: 'readonly',
+				DOMMatrix: 'readonly',
+				document: 'readonly',
+				window: 'readonly',
+			},
+		},
+		rules: {
+			'no-console': 'off',
+			'@wordpress/no-global-active-element': 'off',
+			'import/no-extraneous-dependencies': 'off',
+			'import/no-unresolved': 'off',
+		},
+	},
 ];

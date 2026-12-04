@@ -33,6 +33,16 @@ function advercio_news_blocks_uninstall_site() {
 	delete_option( 'advercio_news_blocks_settings' );
 	delete_option( 'advercio_news_blocks_version' );
 	delete_transient( 'advercio_news_blocks_breaking' );
+	// Trending rankings are cached per period/count/category under one prefix.
+	global $wpdb;
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-time cleanup on uninstall.
+	$wpdb->query(
+		$wpdb->prepare(
+			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+			$wpdb->esc_like( '_transient_advercio_news_blocks_trending_' ) . '%',
+			$wpdb->esc_like( '_transient_timeout_advercio_news_blocks_trending_' ) . '%'
+		)
+	);
 	delete_metadata( 'user', 0, 'advercio_news_blocks_core_notice_dismissed', '', true );
 }
 

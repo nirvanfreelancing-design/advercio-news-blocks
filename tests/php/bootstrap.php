@@ -21,6 +21,7 @@ define( 'ADVERCIO_NEWS_BLOCKS_BASENAME', 'advercio-news-blocks/advercio-news-blo
 define( 'MINUTE_IN_SECONDS', 60 );
 
 require_once __DIR__ . '/stubs/wp-classes.php';
+require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/class-test-case.php';
 require_once dirname( __DIR__, 2 ) . '/includes/class-autoloader.php';
 \Advercio\NewsBlocks\Autoloader::register();
