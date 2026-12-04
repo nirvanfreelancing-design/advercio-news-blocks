@@ -1,0 +1,115 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "advercio-news-blocks/photo-gallery",
+	"version": "1.0.0",
+	"title": "Advercio Photo Gallery",
+	"category": "advercio-news-blocks",
+	"description": "Responsive photo gallery from the Media Library with captions, credits and an accessible lightbox.",
+	"keywords": [
+		"gallery",
+		"photos",
+		"images",
+		"lightbox",
+		"फ़ोटो"
+	],
+	"textdomain": "advercio-news-blocks",
+	"attributes": {
+		"images": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		},
+		"layout": {
+			"type": "string",
+			"default": "grid",
+			"enum": [
+				"grid",
+				"featured",
+				"masonry"
+			]
+		},
+		"lightbox": {
+			"type": "boolean",
+			"default": true
+		},
+		"showCaptions": {
+			"type": "boolean",
+			"default": true
+		},
+		"showCredits": {
+			"type": "boolean",
+			"default": true
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"viewAllUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"viewAllText": {
+			"type": "string",
+			"default": ""
+		},
+		"columns": {
+			"type": "number",
+			"default": 0
+		},
+		"columnsTablet": {
+			"type": "number",
+			"default": 0
+		},
+		"columnsMobile": {
+			"type": "number",
+			"default": 0
+		},
+		"imageAspectRatio": {
+			"type": "string",
+			"default": "4/3",
+			"enum": [
+				"default",
+				"16/9",
+				"4/3",
+				"3/2",
+				"1/1",
+				"3/4",
+				"21/9",
+				"auto"
+			]
+		},
+		"imageSize": {
+			"type": "string",
+			"default": "large",
+			"enum": [
+				"thumbnail",
+				"medium",
+				"medium_large",
+				"large",
+				"full"
+			]
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "advercio-news-blocks-editor",
+	"editorStyle": "advercio-news-blocks-editor",
+	"style": [
+		"advercio-news-blocks-common",
+		"file:./style-frontend.css"
+	],
+	"viewScript": "file:./frontend.js"
+}

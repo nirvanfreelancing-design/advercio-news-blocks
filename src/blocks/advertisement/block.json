@@ -1,0 +1,105 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "advercio-news-blocks/advertisement",
+	"version": "1.0.0",
+	"title": "Advercio Advertisement",
+	"category": "advercio-news-blocks",
+	"description": "Image advertisement with a link, or an administrator-approved ad code, with device visibility and reserved space.",
+	"keywords": [
+		"ad",
+		"advert",
+		"banner",
+		"विज्ञापन"
+	],
+	"textdomain": "advercio-news-blocks",
+	"attributes": {
+		"adType": {
+			"type": "string",
+			"default": "image",
+			"enum": [
+				"image",
+				"code"
+			]
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0
+		},
+		"imageAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"linkUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"newTab": {
+			"type": "boolean",
+			"default": true
+		},
+		"sponsored": {
+			"type": "boolean",
+			"default": true
+		},
+		"codeId": {
+			"type": "number",
+			"default": 0
+		},
+		"alignment": {
+			"type": "string",
+			"default": "center",
+			"enum": [
+				"left",
+				"center",
+				"right"
+			]
+		},
+		"maxWidth": {
+			"type": "number",
+			"default": 0
+		},
+		"minHeight": {
+			"type": "number",
+			"default": 0
+		},
+		"showOnDesktop": {
+			"type": "boolean",
+			"default": true
+		},
+		"showOnTablet": {
+			"type": "boolean",
+			"default": true
+		},
+		"showOnMobile": {
+			"type": "boolean",
+			"default": true
+		},
+		"showAdLabel": {
+			"type": "boolean",
+			"default": true
+		},
+		"adLabel": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "advercio-news-blocks-editor",
+	"editorStyle": "advercio-news-blocks-editor",
+	"style": [
+		"advercio-news-blocks-common",
+		"file:./style-frontend.css"
+	]
+}

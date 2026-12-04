@@ -1,0 +1,145 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "advercio-news-blocks/video-news",
+	"version": "1.0.0",
+	"title": "Advercio Video News",
+	"category": "advercio-news-blocks",
+	"description": "Grid of news videos: YouTube, Vimeo or Media Library videos with thumbnail, play button, title and duration.",
+	"keywords": [
+		"video",
+		"youtube",
+		"vimeo",
+		"वीडियो"
+	],
+	"textdomain": "advercio-news-blocks",
+	"attributes": {
+		"source": {
+			"type": "string",
+			"default": "manual",
+			"enum": [
+				"manual",
+				"posts"
+			]
+		},
+		"videos": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		},
+		"postsToShow": {
+			"type": "number",
+			"default": 4
+		},
+		"categories": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "integer"
+			}
+		},
+		"tags": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "integer"
+			}
+		},
+		"orderBy": {
+			"type": "string",
+			"default": "date",
+			"enum": [
+				"date",
+				"modified",
+				"title",
+				"comment_count",
+				"rand"
+			]
+		},
+		"order": {
+			"type": "string",
+			"default": "desc",
+			"enum": [
+				"desc",
+				"asc"
+			]
+		},
+		"excludeCurrent": {
+			"type": "boolean",
+			"default": true
+		},
+		"excludeDisplayed": {
+			"type": "boolean",
+			"default": false
+		},
+		"layout": {
+			"type": "string",
+			"default": "grid",
+			"enum": [
+				"grid",
+				"featured"
+			]
+		},
+		"playMode": {
+			"type": "string",
+			"default": "inline",
+			"enum": [
+				"inline",
+				"link"
+			]
+		},
+		"showTitle": {
+			"type": "boolean",
+			"default": true
+		},
+		"showDuration": {
+			"type": "boolean",
+			"default": true
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"viewAllUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"viewAllText": {
+			"type": "string",
+			"default": ""
+		},
+		"columns": {
+			"type": "number",
+			"default": 0
+		},
+		"columnsTablet": {
+			"type": "number",
+			"default": 0
+		},
+		"columnsMobile": {
+			"type": "number",
+			"default": 0
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "advercio-news-blocks-editor",
+	"editorStyle": "advercio-news-blocks-editor",
+	"style": [
+		"advercio-news-blocks-common",
+		"file:./style-frontend.css"
+	],
+	"viewScript": "file:./frontend.js"
+}

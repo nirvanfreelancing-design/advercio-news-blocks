@@ -1,0 +1,118 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "advercio-news-blocks/section-heading",
+	"version": "1.0.0",
+	"title": "Advercio Section Heading",
+	"category": "advercio-news-blocks",
+	"description": "Section title with subtitle, accent line, icon and view-all link.",
+	"keywords": [
+		"heading",
+		"title",
+		"section"
+	],
+	"textdomain": "advercio-news-blocks",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"subtitle": {
+			"type": "string",
+			"default": ""
+		},
+		"level": {
+			"type": "string",
+			"default": "h2",
+			"enum": [
+				"h2",
+				"h3",
+				"h4"
+			]
+		},
+		"accentStyle": {
+			"type": "string",
+			"default": "bar",
+			"enum": [
+				"bar",
+				"underline",
+				"left",
+				"none"
+			]
+		},
+		"icon": {
+			"type": "string",
+			"default": "none",
+			"enum": [
+				"none",
+				"news",
+				"flame",
+				"video",
+				"camera",
+				"star",
+				"megaphone",
+				"flag",
+				"globe"
+			]
+		},
+		"textAlign": {
+			"type": "string",
+			"default": "left",
+			"enum": [
+				"left",
+				"center",
+				"right"
+			]
+		},
+		"accentColor": {
+			"type": "string",
+			"default": ""
+		},
+		"titleColor": {
+			"type": "string",
+			"default": ""
+		},
+		"subtitleColor": {
+			"type": "string",
+			"default": ""
+		},
+		"viewAllUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"viewAllText": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"__experimentalFontFamily": true,
+			"__experimentalFontWeight": true
+		}
+	},
+	"example": {
+		"attributes": {
+			"title": "Latest News",
+			"subtitle": "From across the region"
+		}
+	},
+	"editorScript": "advercio-news-blocks-editor",
+	"editorStyle": "advercio-news-blocks-editor",
+	"style": [
+		"advercio-news-blocks-common",
+		"file:./style-frontend.css"
+	]
+}

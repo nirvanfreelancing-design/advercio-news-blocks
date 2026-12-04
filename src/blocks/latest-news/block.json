@@ -1,0 +1,212 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "advercio-news-blocks/latest-news",
+	"version": "1.0.0",
+	"title": "Advercio Latest News",
+	"category": "advercio-news-blocks",
+	"description": "Latest articles in a grid, list or compact layout with category filter tabs, pagination or a load-more button.",
+	"keywords": [
+		"latest",
+		"recent",
+		"news",
+		"posts"
+	],
+	"textdomain": "advercio-news-blocks",
+	"attributes": {
+		"postsToShow": {
+			"type": "number",
+			"default": 6
+		},
+		"offset": {
+			"type": "number",
+			"default": 0
+		},
+		"categories": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "integer"
+			}
+		},
+		"tags": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "integer"
+			}
+		},
+		"orderBy": {
+			"type": "string",
+			"default": "date",
+			"enum": [
+				"date",
+				"modified",
+				"title",
+				"comment_count",
+				"rand"
+			]
+		},
+		"order": {
+			"type": "string",
+			"default": "desc",
+			"enum": [
+				"desc",
+				"asc"
+			]
+		},
+		"excludeCurrent": {
+			"type": "boolean",
+			"default": true
+		},
+		"excludeDisplayed": {
+			"type": "boolean",
+			"default": false
+		},
+		"layout": {
+			"type": "string",
+			"default": "grid",
+			"enum": [
+				"grid",
+				"list",
+				"compact"
+			]
+		},
+		"pagination": {
+			"type": "string",
+			"default": "none",
+			"enum": [
+				"none",
+				"numbers",
+				"loadMore"
+			]
+		},
+		"loadMoreText": {
+			"type": "string",
+			"default": ""
+		},
+		"showFilterTabs": {
+			"type": "boolean",
+			"default": false
+		},
+		"queryId": {
+			"type": "number",
+			"default": 0
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"viewAllUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"viewAllText": {
+			"type": "string",
+			"default": ""
+		},
+		"useGlobalDisplay": {
+			"type": "boolean",
+			"default": true
+		},
+		"showImage": {
+			"type": "boolean",
+			"default": true
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"default": true
+		},
+		"showDate": {
+			"type": "boolean",
+			"default": true
+		},
+		"showAuthor": {
+			"type": "boolean",
+			"default": false
+		},
+		"showCategory": {
+			"type": "boolean",
+			"default": true
+		},
+		"showLabel": {
+			"type": "boolean",
+			"default": true
+		},
+		"excerptLength": {
+			"type": "number",
+			"default": 22
+		},
+		"columns": {
+			"type": "number",
+			"default": 0
+		},
+		"columnsTablet": {
+			"type": "number",
+			"default": 0
+		},
+		"columnsMobile": {
+			"type": "number",
+			"default": 0
+		},
+		"imageAspectRatio": {
+			"type": "string",
+			"default": "default",
+			"enum": [
+				"default",
+				"16/9",
+				"4/3",
+				"3/2",
+				"1/1",
+				"3/4",
+				"21/9",
+				"auto"
+			]
+		},
+		"imageSize": {
+			"type": "string",
+			"default": "medium_large",
+			"enum": [
+				"thumbnail",
+				"medium",
+				"medium_large",
+				"large",
+				"full"
+			]
+		},
+		"headlineSize": {
+			"type": "string",
+			"default": "medium",
+			"enum": [
+				"small",
+				"medium",
+				"large",
+				"xlarge"
+			]
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"example": {
+		"attributes": {
+			"postsToShow": 3
+		}
+	},
+	"editorScript": "advercio-news-blocks-editor",
+	"editorStyle": "advercio-news-blocks-editor",
+	"style": [
+		"advercio-news-blocks-common",
+		"file:./style-frontend.css"
+	],
+	"viewScript": "file:./frontend.js"
+}

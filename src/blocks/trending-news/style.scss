@@ -1,0 +1,43 @@
+.anb-trending-news {
+
+	.anb-ranked-list {
+		counter-reset: none;
+	}
+
+	.anb-ranked-list > li {
+		margin: 0;
+	}
+
+	&.anb-layout-numbered .anb-ranked-list,
+	&.anb-layout-list .anb-ranked-list {
+		gap: 0;
+
+		> li {
+			padding-block: 0.75em;
+			border-bottom: 1px solid var(--anb-surface);
+
+			&:first-child {
+				padding-top: 0;
+			}
+		}
+	}
+
+	&.anb-layout-list .anb-card--row {
+		--anb-row-image: 96px;
+	}
+
+	.anb-trending-panel[hidden] {
+		display: none;
+	}
+
+	.anb-views::before {
+		content: "";
+		display: inline-block;
+		width: 0.9em;
+		height: 0.6em;
+		margin-right: 0.3em;
+		border: 2px solid currentcolor;
+		border-radius: 50% / 60%;
+		vertical-align: -0.05em;
+	}
+}

@@ -1,0 +1,113 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "advercio-news-blocks/breaking-news",
+	"version": "1.0.0",
+	"title": "Advercio Breaking News",
+	"category": "advercio-news-blocks",
+	"description": "Breaking news ticker with scrolling or rotating headlines, from Advercio News Core or from selected articles.",
+	"keywords": [
+		"ticker",
+		"breaking",
+		"headline",
+		"ब्रेकिंग"
+	],
+	"textdomain": "advercio-news-blocks",
+	"attributes": {
+		"source": {
+			"type": "string",
+			"default": "core",
+			"enum": [
+				"core",
+				"posts",
+				"manual"
+			]
+		},
+		"postsToShow": {
+			"type": "number",
+			"default": 10
+		},
+		"categories": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "integer"
+			}
+		},
+		"selectedPosts": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "integer"
+			}
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"mode": {
+			"type": "string",
+			"default": "scroll",
+			"enum": [
+				"scroll",
+				"static"
+			]
+		},
+		"speed": {
+			"type": "number",
+			"default": 50
+		},
+		"interval": {
+			"type": "number",
+			"default": 5
+		},
+		"pauseOnHover": {
+			"type": "boolean",
+			"default": true
+		},
+		"showLabelIcon": {
+			"type": "boolean",
+			"default": true
+		},
+		"tickerBackground": {
+			"type": "string",
+			"default": ""
+		},
+		"tickerText": {
+			"type": "string",
+			"default": ""
+		},
+		"labelBackground": {
+			"type": "string",
+			"default": ""
+		},
+		"labelText": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"example": {
+		"attributes": {
+			"source": "posts"
+		}
+	},
+	"editorScript": "advercio-news-blocks-editor",
+	"editorStyle": "advercio-news-blocks-editor",
+	"style": [
+		"advercio-news-blocks-common",
+		"file:./style-frontend.css"
+	],
+	"viewScript": "file:./frontend.js"
+}

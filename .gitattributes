@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.zip binary
+# Keep development files out of `git archive` (GitHub "Source code" downloads).
+/.github export-ignore
+/tests export-ignore
+/bin export-ignore
+/docs export-ignore
+/.editorconfig export-ignore
+/.distignore export-ignore
+/phpcs.xml.dist export-ignore
+/phpstan.neon.dist export-ignore
+/phpunit.xml.dist export-ignore

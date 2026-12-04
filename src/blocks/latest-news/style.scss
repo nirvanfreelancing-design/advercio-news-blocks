@@ -1,0 +1,30 @@
+.anb-latest-news {
+
+	.anb-items.is-loading {
+		opacity: 0.5;
+		transition: opacity 0.2s;
+	}
+
+	&.anb-layout-list .anb-card--row {
+		--anb-row-image: clamp(110px, 32%, 280px);
+	}
+
+	&.anb-layout-list .anb-list,
+	&.anb-layout-compact .anb-list {
+		gap: 0;
+
+		> .anb-card {
+			padding-block: calc(var(--anb-g) * 0.5);
+			border-bottom: 1px solid var(--anb-surface);
+		}
+	}
+}
+
+@container (min-width: 700px) {
+
+	.anb-latest-news.anb-layout-compact .anb-list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: var(--anb-g);
+	}
+}

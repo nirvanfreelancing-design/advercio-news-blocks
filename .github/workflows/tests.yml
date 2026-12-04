@@ -1,0 +1,131 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  php-lint:
+    name: PHP syntax (${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+      - name: php -l on every plugin file
+        run: |
+          find . \( -path ./vendor -o -path ./node_modules -o -path ./build -o -path ./dist \) -prune -o -name '*.php' -print0 \
+            | xargs -0 -n1 -P4 php -l > /dev/null
+
+  php-quality:
+    name: PHPCS, PHPStan and PHPUnit (${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Validate composer.json and composer.lock
+        run: composer validate --strict --no-check-publish
+      - name: PHPCS (WordPress Coding Standards, PHP 8.2+ compatibility)
+        if: matrix.php == '8.2'
+        run: vendor/bin/phpcs -q --report=full
+      - name: PHPStan
+        if: matrix.php == '8.2'
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+      - name: PHPUnit
+        run: vendor/bin/phpunit
+
+  js:
+    name: JS/CSS lint, JS tests and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: ESLint
+        run: npm run lint:js
+      - name: Stylelint
+        run: npm run lint:css
+      - name: JS unit tests
+        run: npm run test:js
+      - name: Production build
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: build/
+          retention-days: 7
+
+  structure:
+    name: Version consistency and package structure
+    needs: js
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+          tools: composer:v2
+      - name: Versions agree
+        run: bin/check-version.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+          path: build/
+      - name: Every block in src/ has a build
+        run: |
+          for dir in src/blocks/*/; do
+            slug="$(basename "$dir")"
+            test -f "build/blocks/$slug/block.json" || { echo "::error::Missing build/blocks/$slug/block.json"; exit 1; }
+          done
+          test -f build/editor.js && test -f build/editor.asset.php && test -f build/style-common.css
+      - name: Build ZIP from the built assets
+        run: SKIP_BUILD=1 bin/build-zip.sh
+      - name: Inspect ZIP contents
+        run: |
+          unzip -Z1 dist/advercio-news-blocks.zip > files.txt
+          grep -qx 'advercio-news-blocks/advercio-news-blocks.php' files.txt
+          grep -qx 'advercio-news-blocks/vendor/autoload.php' files.txt
+          grep -q '^advercio-news-blocks/vendor/yahnis-elsts/plugin-update-checker/' files.txt
+          grep -q '^advercio-news-blocks/build/blocks/latest-news/block.json$' files.txt
+          if grep -vE '^advercio-news-blocks/' files.txt; then echo "::error::Files outside the root folder"; exit 1; fi
+          if grep -E '^advercio-news-blocks/(src|tests|node_modules|bin|docs)/|\.map$|/(package(-lock)?\.json|composer\.(json|lock)|phpunit\.xml\.dist|phpcs\.xml\.dist)$' files.txt; then
+            echo "::error::Development files in the ZIP"; exit 1
+          fi
+          if grep -qE '^advercio-news-blocks/vendor/(phpunit|brain|phpstan|squizlabs|wp-coding-standards)/' files.txt; then
+            echo "::error::Dev dependencies in the ZIP"; exit 1
+          fi
+          echo "ZIP: $(wc -l < files.txt) entries, $(du -h dist/advercio-news-blocks.zip | cut -f1)"

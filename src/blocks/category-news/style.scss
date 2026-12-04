@@ -1,0 +1,11 @@
+.anb-category-news {
+
+	&.has-background {
+		padding: var(--anb-g);
+		border-radius: var(--anb-r);
+	}
+
+	.anb-list .anb-card--row {
+		--anb-row-image: clamp(100px, 30%, 240px);
+	}
+}

@@ -1,0 +1,114 @@
+/* Advercio News Blocks: settings screen. */
+.anb-admin {
+	max-width: 1280px;
+}
+
+.anb-admin__header {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin: 20px 0;
+	padding: 20px 24px;
+	background: #142b45;
+	color: #fff;
+	border-radius: 8px;
+}
+
+.anb-admin__header h1 {
+	color: #fff;
+	margin: 0;
+	padding: 0;
+	font-size: 22px;
+}
+
+.anb-admin__header p {
+	margin: 4px 0 0;
+	color: #c9d3df;
+}
+
+.anb-admin__logo {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 8px;
+	background: #ed7015;
+	font-weight: 700;
+	font-size: 22px;
+}
+
+.anb-admin__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 320px;
+	gap: 20px;
+	align-items: start;
+}
+
+.anb-card {
+	background: #fff;
+	border: 1px solid #dcdfe4;
+	border-radius: 8px;
+	padding: 4px 20px 12px;
+	margin-bottom: 20px;
+}
+
+.anb-card h2 {
+	font-size: 16px;
+	margin: 16px 0 8px;
+}
+
+.anb-card .form-table th {
+	width: 260px;
+}
+
+.anb-status {
+	font-weight: 600;
+	padding: 6px 10px;
+	border-radius: 4px;
+}
+
+.anb-status--ok {
+	background: #e7f6ec;
+	color: #1e6b37;
+}
+
+.anb-status--warn {
+	background: #fff4e5;
+	color: #8a4b00;
+}
+
+.anb-features {
+	margin: 0;
+}
+
+.anb-features li::before {
+	display: inline-block;
+	width: 1.2em;
+	font-weight: 700;
+}
+
+.anb-features .is-on::before {
+	content: "✓";
+	color: #1e6b37;
+}
+
+.anb-features .is-off::before {
+	content: "–";
+	color: #8c8f94;
+}
+
+.anb-block-list {
+	columns: 1;
+	font-size: 12px;
+}
+
+@media (max-width: 960px) {
+
+	.anb-admin__grid {
+		grid-template-columns: 1fr;
+	}
+
+	.anb-card .form-table th {
+		width: auto;
+	}
+}

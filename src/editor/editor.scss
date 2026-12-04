@@ -1,0 +1,110 @@
+/**
+ * Editor-only styles (inspector controls and placeholders).
+ */
+.anb-editor-loading {
+	display: flex;
+	justify-content: center;
+	padding: 2em;
+}
+
+.anb-placeholder-field {
+	width: 100%;
+	max-width: 420px;
+}
+
+.anb-post-picker {
+	margin-bottom: 16px;
+
+	&__selected {
+		margin: 0 0 12px;
+		padding: 0;
+		list-style: none;
+		counter-reset: anb-picker;
+
+		li {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 4px;
+			margin: 0 0 4px;
+			padding: 4px 4px 4px 8px;
+			border: 1px solid #e0e0e0;
+			border-radius: 2px;
+			background: #fff;
+			counter-increment: anb-picker;
+
+			&::before {
+				content: counter(anb-picker) ".";
+				color: #757575;
+				font-size: 12px;
+			}
+		}
+	}
+
+	&__title {
+		flex: 1;
+		overflow: hidden;
+		font-size: 13px;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	&__actions {
+		display: flex;
+		flex: none;
+	}
+
+	&__results {
+		margin: 4px 0 0;
+		padding: 0;
+		list-style: none;
+
+		li {
+			margin: 0;
+			border-bottom: 1px solid #f0f0f0;
+		}
+
+		.components-button.is-link {
+			display: block;
+			padding: 6px 0;
+			text-align: left;
+			text-decoration: none;
+			white-space: normal;
+		}
+	}
+}
+
+.anb-repeater__item {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-bottom: 16px;
+	padding: 12px;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+	background: #fafafa;
+}
+
+.anb-repeater__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.anb-repeater__row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.anb-repeater__thumb {
+	width: 100%;
+	max-width: 200px;
+	border-radius: 2px;
+}
+
+/* Server-rendered previews must not navigate away when clicked. */
+.wp-block[data-type^="advercio-news-blocks/"] a {
+	pointer-events: none;
+}

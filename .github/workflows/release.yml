@@ -1,0 +1,89 @@
+name: Release
+
+# Runs ONLY when a maintainer pushes a stable version tag such as v1.2.3.
+# Pre-release tags (v1.2.3-beta.1) do not match and are never published.
+# For a human approval gate, add "Required reviewers" to the "release"
+# environment in GitHub → Settings → Environments.
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify tag
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Tag matches plugin header, constant, readme, package.json and changelog
+        run: bin/check-version.sh "${GITHUB_REF_NAME}"
+      - name: Tagged commit is on main
+        run: |
+          git fetch origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || {
+            echo "::error::Tag ${GITHUB_REF_NAME} does not point to a commit on main."; exit 1; }
+
+  tests:
+    name: Tests
+    needs: verify
+    uses: ./.github/workflows/tests.yml
+
+  publish:
+    name: Build and publish release
+    needs: [verify, tests]
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+          tools: composer:v2
+      - run: npm ci
+      - name: Build production ZIP (runs npm run build)
+        run: bin/build-zip.sh
+      - name: Release notes from CHANGELOG.md
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          awk -v v="$VERSION" '
+            $0 ~ "^## \\[" v "\\]" {found=1; next}
+            found && /^## \[/ {exit}
+            found {print}
+          ' CHANGELOG.md > dist/RELEASE_NOTES.md
+          test -s dist/RELEASE_NOTES.md || { echo "::error::Empty release notes for $VERSION"; exit 1; }
+          {
+            echo ""
+            echo "### Installation"
+            echo "Download **advercio-news-blocks.zip** below (not \"Source code\") and upload it in WordPress → Plugins → Add New → Upload Plugin."
+            echo "Sites that already run the plugin receive this update through Dashboard → Updates."
+            echo ""
+            echo "SHA-256: \`$(cut -d' ' -f1 dist/advercio-news-blocks.zip.sha256)\`"
+          } >> dist/RELEASE_NOTES.md
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            dist/advercio-news-blocks.zip dist/advercio-news-blocks.zip.sha256 \
+            --title "Advercio News Blocks ${GITHUB_REF_NAME#v}" \
+            --notes-file dist/RELEASE_NOTES.md \
+            --verify-tag

@@ -1,0 +1,119 @@
+.anb-section-heading {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 0.5em 1.25em;
+	container-type: normal;
+
+	&.anb-text-center {
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+	}
+
+	&.anb-text-right {
+		flex-direction: row-reverse;
+		text-align: right;
+	}
+}
+
+.anb-heading__main {
+	position: relative;
+	min-width: 0;
+}
+
+.anb-heading__title {
+	display: flex;
+	align-items: center;
+	gap: 0.4em;
+	margin: 0;
+	color: var(--anb-heading-color, var(--anb-primary));
+	font-family: var(--anb-font-heading, inherit);
+	font-size: var(--wp--preset--font-size--x-large, clamp(1.35rem, 1.1rem + 1.2vw, 1.9rem));
+	font-weight: var(--anb-heading-weight, 700);
+	line-height: 1.35;
+
+	.anb-text-center & {
+		justify-content: center;
+	}
+
+	.anb-text-right & {
+		justify-content: flex-end;
+	}
+}
+
+/* Font sizes chosen in the editor win over the default size. */
+.anb-section-heading[style*="font-size"] .anb-heading__title,
+.anb-section-heading.has-custom-font-size .anb-heading__title,
+.anb-section-heading[class*="-font-size"] .anb-heading__title {
+	font-size: inherit;
+}
+
+.anb-heading__icon {
+	flex: none;
+	width: 1.1em;
+	height: 1.1em;
+	color: var(--anb-heading-accent, var(--anb-accent));
+}
+
+.anb-heading__subtitle {
+	margin: 0.25em 0 0;
+	color: var(--anb-subheading-color, var(--anb-muted));
+	font-size: 0.95rem;
+}
+
+.anb-heading__link {
+	padding-bottom: 0.3em;
+	color: var(--anb-heading-accent, var(--anb-accent)) !important;
+	font-size: 0.9rem;
+	font-weight: 600;
+	white-space: nowrap;
+
+	&:hover {
+		text-decoration: underline;
+	}
+}
+
+/* Accent styles */
+.anb-accent-bar .anb-heading__main {
+	padding-bottom: 0.55em;
+
+	&::after {
+		content: "";
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		width: 3.2em;
+		height: 4px;
+		border-radius: 2px;
+		background: var(--anb-heading-accent, var(--anb-accent));
+	}
+}
+
+.anb-text-center.anb-accent-bar .anb-heading__main::after {
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.anb-text-right.anb-accent-bar .anb-heading__main::after {
+	right: 0;
+	left: auto;
+}
+
+.anb-accent-underline {
+	padding-bottom: 0.5em;
+	border-bottom: 2px solid var(--anb-heading-accent, var(--anb-accent));
+}
+
+.anb-accent-left .anb-heading__main {
+	padding-left: 0.75em;
+	border-left: 5px solid var(--anb-heading-accent, var(--anb-accent));
+}
+
+.anb-text-right.anb-accent-left .anb-heading__main {
+	padding-right: 0.75em;
+	padding-left: 0;
+	border-right: 5px solid var(--anb-heading-accent, var(--anb-accent));
+	border-left: 0;
+}

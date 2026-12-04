@@ -1,0 +1,33 @@
+# Paths excluded from distribution archives (wp dist-archive style; leading "/"
+# anchors a pattern at the plugin root so vendor/*/src etc. are kept).
+# The release ZIP itself is built by bin/build-zip.sh from an allowlist.
+/.git
+/.github
+/.gitignore
+/.gitattributes
+/.distignore
+/.editorconfig
+/.nvmrc
+/.phpunit.result.cache
+/.phpunit.cache
+/eslint.config.cjs
+/node_modules
+/src
+/tests
+/bin
+/docs
+/dist
+/composer.json
+/composer.lock
+/package.json
+/package-lock.json
+/webpack.config.js
+/phpcs.xml.dist
+/phpstan.neon.dist
+/phpunit.xml.dist
+/README.md
+/CONTRIBUTING.md
+/CHANGELOG.md
+*.zip
+*.log
+*.map

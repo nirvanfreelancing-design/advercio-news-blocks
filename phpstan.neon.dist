@@ -1,0 +1,17 @@
+includes:
+	- vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+	level: 8
+	phpVersion: 80200
+	paths:
+		- advercio-news-blocks.php
+		- uninstall.php
+		- includes
+	bootstrapFiles:
+		- tests/phpstan-bootstrap.php
+	scanFiles:
+		- tests/stubs/advercio-news-core.php
+	scanDirectories:
+		- vendor/yahnis-elsts/plugin-update-checker
+	treatPhpDocTypesAsCertain: false

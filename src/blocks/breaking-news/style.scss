@@ -1,0 +1,217 @@
+.anb-ticker {
+	display: flex;
+	align-items: stretch;
+	min-height: 44px;
+	overflow: hidden;
+	border-radius: var(--anb-r);
+	background: var(--anb-ticker-bg, var(--anb-primary));
+	color: var(--anb-ticker-text, #fff);
+	font-size: 0.95em;
+	line-height: 1.5;
+}
+
+.anb-ticker__label {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 0.5em;
+	padding: 0 1em;
+	background: var(--anb-ticker-label-bg, var(--anb-highlight));
+	color: var(--anb-ticker-label-text, #fff);
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.anb-ticker__icon {
+	width: 0.55em;
+	height: 0.55em;
+	border-radius: 50%;
+	background: currentcolor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.anb-ticker__icon {
+		animation: anb-pulse 1.6s ease-in-out infinite;
+	}
+}
+
+@keyframes anb-pulse {
+
+	0%,
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+
+	50% {
+		opacity: 0.35;
+		transform: scale(0.8);
+	}
+}
+
+.anb-ticker__viewport {
+	position: relative;
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	min-width: 0;
+	overflow: hidden;
+}
+
+.anb-ticker__track {
+	display: flex;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.anb-ticker__item {
+	flex: none;
+	margin: 0;
+	padding: 0.55em 1em;
+
+	a {
+		color: inherit !important;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+}
+
+/* Scrolling mode */
+.anb-mode-scroll {
+
+	.anb-ticker__track {
+		width: max-content;
+	}
+
+	.anb-ticker__item + .anb-ticker__item::before,
+	.anb-ticker__item.is-clone::before {
+		content: "◆";
+		margin-right: 1em;
+		opacity: 0.6;
+		font-size: 0.7em;
+		vertical-align: 0.15em;
+	}
+
+	&.is-running .anb-ticker__track {
+		animation: anb-marquee var(--anb-ticker-duration, 30s) linear infinite;
+	}
+
+	&.is-paused .anb-ticker__track,
+	&.anb-pause-on-hover:hover .anb-ticker__track,
+	&:focus-within .anb-ticker__track {
+		animation-play-state: paused;
+	}
+}
+
+@keyframes anb-marquee {
+
+	from {
+		transform: translateX(0);
+	}
+
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+/* Static mode (and scroll mode before JS runs): one headline at a time. */
+.anb-mode-static,
+.anb-mode-scroll:not(.is-running) {
+
+	.anb-ticker__track {
+		width: 100%;
+	}
+
+	.anb-ticker__item {
+		display: none;
+		width: 100%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+
+		&::before {
+			content: none !important;
+		}
+	}
+
+	.anb-ticker__item.is-active {
+		display: block;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.anb-mode-static .anb-ticker__item.is-active {
+		animation: anb-fade-in 0.4s ease;
+	}
+}
+
+@keyframes anb-fade-in {
+
+	from {
+		opacity: 0;
+		transform: translateY(0.4em);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.anb-ticker__toggle {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 44px;
+	min-height: 44px;
+	padding: 0;
+	border: 0;
+	border-left: 1px solid rgb(255 255 255 / 15%);
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.anb-icon-pause,
+.anb-icon-play {
+	display: block;
+	width: 12px;
+	height: 12px;
+}
+
+.anb-icon-pause {
+	border-right: 4px solid currentcolor;
+	border-left: 4px solid currentcolor;
+}
+
+.anb-icon-play {
+	width: 0;
+	height: 0;
+	border-top: 6px solid transparent;
+	border-bottom: 6px solid transparent;
+	border-left: 10px solid currentcolor;
+}
+
+@container (max-width: 480px) {
+
+	.anb-ticker {
+		font-size: 0.88em;
+	}
+
+	.anb-ticker__label {
+		padding: 0 0.65em;
+	}
+
+	.anb-ticker__item {
+		padding-inline: 0.65em;
+	}
+}

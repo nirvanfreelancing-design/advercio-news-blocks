@@ -1,0 +1,15 @@
+.anb-news-grid {
+
+	.anb-card--featured .anb-card__media {
+		aspect-ratio: var(--anb-card-aspect, var(--anb-aspect, 16 / 9));
+	}
+
+	@container (min-width: 600px) {
+
+		.anb-grid.has-featured > .anb-card--featured .anb-card__media {
+			flex: 1 1 auto;
+			min-height: 220px;
+			aspect-ratio: auto;
+		}
+	}
+}
