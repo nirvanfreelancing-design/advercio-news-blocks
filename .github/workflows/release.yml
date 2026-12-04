@@ -1,24 +1,37 @@
 name: Release
 
-# Runs ONLY when a maintainer pushes a stable version tag such as v1.2.3.
-# Pre-release tags (v1.2.3-beta.1) do not match and are never published.
+# Runs ONLY when a maintainer either
+#   - pushes a stable version tag such as v1.2.3, or
+#   - starts it by hand (Actions → Release → Run workflow) on main with a version
+#     such as 1.2.3; the workflow then creates the tag v1.2.3 on that commit.
+# Pre-release versions (1.2.3-beta.1) are never published.
 # For a human approval gate, add "Required reviewers" to the "release"
 # environment in GitHub → Settings → Environments.
 on:
   push:
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release, for example 1.0.0 (must match the plugin files; run from main)'
+        required: true
+        type: string
 
 permissions:
   contents: read
 
+env:
+  # vX.Y.Z from the pushed tag, or from the version typed in "Run workflow".
+  TAG: ${{ github.event_name == 'workflow_dispatch' && format('v{0}', inputs.version) || github.ref_name }}
+
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ inputs.version || github.ref }}
   cancel-in-progress: false
 
 jobs:
   verify:
-    name: Verify tag
+    name: Verify version
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,13 +40,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-      - name: Tag matches plugin header, constant, readme, package.json and changelog
-        run: bin/check-version.sh "${GITHUB_REF_NAME}"
-      - name: Tagged commit is on main
+      - name: Version is a stable X.Y.Z version
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
+            echo "::error::'$TAG' is not a stable version (expected vX.Y.Z)."; exit 1; }
+      - name: Started by hand from main, for a tag that does not exist yet
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          [ "$GITHUB_REF" = "refs/heads/main" ] || {
+            echo "::error::Run the Release workflow from the main branch."; exit 1; }
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+            echo "::error::Tag $TAG already exists."; exit 1
+          fi
+      - name: Version matches plugin header, constant, readme, package.json and changelog
+        run: bin/check-version.sh "$TAG"
+      - name: Commit is on main
         run: |
           git fetch origin main
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main || {
-            echo "::error::Tag ${GITHUB_REF_NAME} does not point to a commit on main."; exit 1; }
+            echo "::error::$TAG does not point to a commit on main."; exit 1; }
 
   tests:
     name: Tests
@@ -63,7 +88,7 @@ jobs:
         run: bin/build-zip.sh
       - name: Release notes from CHANGELOG.md
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${TAG#v}"
           awk -v v="$VERSION" '
             $0 ~ "^## \\[" v "\\]" {found=1; next}
             found && /^## \[/ {exit}
@@ -82,8 +107,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" \
+          # A pushed tag must already exist (--verify-tag); a release started by
+          # hand creates the tag on the tested commit (--target).
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            TARGET=(--verify-tag)
+          else
+            TARGET=(--target "$GITHUB_SHA")
+          fi
+          gh release create "$TAG" \
             dist/advercio-news-blocks.zip dist/advercio-news-blocks.zip.sha256 \
-            --title "Advercio News Blocks ${GITHUB_REF_NAME#v}" \
+            --title "Advercio News Blocks ${TAG#v}" \
             --notes-file dist/RELEASE_NOTES.md \
-            --verify-tag
+            "${TARGET[@]}"

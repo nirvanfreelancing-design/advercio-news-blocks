@@ -18,8 +18,7 @@ updates can be turned off in News Blocks → Settings → Advanced.
 
 ## One-time setup
 
-1. The repository needs a `main` branch. **It currently has none** (the 1.0.0 work is on a
-   development branch); merge the reviewed work into `main` first.
+1. Make `main` the default branch (Settings → General).
 2. Recommended: GitHub → Settings → Environments → create `release` with *Required reviewers*,
    so publishing waits for a person to approve. Protect `main` and require the *Tests* workflow.
 
@@ -34,23 +33,29 @@ updates can be turned off in News Blocks → Settings → Advanced.
 3. Merge to `main`; wait for the *Tests* workflow to pass.
 4. Install the CI ZIP artifact (or `bin/build-zip.sh` output) on staging and complete
    [STAGING-CHECKLIST.md](STAGING-CHECKLIST.md).
-5. With approval, tag the commit on `main` and push the tag:
-   ```bash
-   git tag -a vx.y.z -m "Advercio News Blocks x.y.z"
-   ```
-   ```bash
-   git push origin vx.y.z
-   ```
-6. The *Release* workflow verifies the tag is on `main` and versions match, runs the full test
-   workflow, waits for approval in the `release` environment (if configured), builds the ZIP and
+5. With approval, start the release in **one** of two ways:
+   - **From the GitHub website:** Actions → *Release* → *Run workflow*, branch `main`,
+     version `x.y.z` (without the `v`). The workflow creates the tag `vx.y.z` itself.
+   - **From a computer:** tag the commit on `main` and push the tag:
+     ```bash
+     git tag -a vx.y.z -m "Advercio News Blocks x.y.z"
+     ```
+     ```bash
+     git push origin vx.y.z
+     ```
+   Do not create the release by hand on the Releases page: it would have no plugin ZIP.
+6. The *Release* workflow checks the version is stable, matches every file and is on `main`
+   (and, when started by hand, that the tag does not exist yet), runs the full test workflow,
+   waits for approval in the `release` environment (if configured), builds the ZIP and
    publishes the GitHub Release with the ZIP, its SHA-256 file and notes from the changelog.
 7. Confirm on a staging site with the previous version that the update appears and installs.
 
-Only tags of the form `vX.Y.Z` publish. Pre-release tags such as `v1.1.0-beta.1` do not.
+Only versions of the form `X.Y.Z` publish. Pre-releases such as `1.1.0-beta.1` do not.
 
 ## If something goes wrong
 
-- A failed workflow publishes nothing; fix, delete the tag, and tag again.
+- A failed workflow publishes nothing. If it was started by hand, fix and run it again; if a
+  tag was pushed, delete the tag, fix, and tag again.
 - A published release with a problem: publish a fixed higher version as soon as possible.
   Marking a release as a draft or deleting it stops further sites from updating, but sites that
   already updated keep it.
