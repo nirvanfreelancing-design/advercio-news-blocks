@@ -4,7 +4,7 @@ Tags: news, blocks, gutenberg, news ticker, magazine
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,10 @@ No. All blocks work on a standard WordPress installation. Features that depend o
 Only administrators who also have the `unfiltered_html` capability. Code is printed only while the administrator who saved it still has that capability. Ad codes are never run inside the editor.
 
 == Changelog ==
+
+= 1.0.1 =
+* Added a translation template (languages/advercio-news-blocks.pot).
+* The plugin package no longer contains unused empty script files.
 
 = 1.0.0 =
 * First release.

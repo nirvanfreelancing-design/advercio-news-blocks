@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "advercio-news-blocks/category-news",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"title": "Advercio Category News",
 	"category": "advercio-news-blocks",
 	"description": "One category as a section: title, description, articles in a grid, list or lead layout and a view-all link.",

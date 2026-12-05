@@ -3,7 +3,7 @@
  * Plugin Name:       Advercio News Blocks
  * Plugin URI:        https://github.com/nirvanfreelancing-design/advercio-news-blocks
  * Description:       Gutenberg news blocks for WordPress news portals: breaking news ticker, featured slider, latest, category, trending, grid, list, video, gallery, special coverage, advertisements and section headings.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.6
  * Requires PHP:      8.2
  * Author:            Advercio
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ADVERCIO_NEWS_BLOCKS_VERSION', '1.0.0' );
+define( 'ADVERCIO_NEWS_BLOCKS_VERSION', '1.0.1' );
 define( 'ADVERCIO_NEWS_BLOCKS_FILE', __FILE__ );
 define( 'ADVERCIO_NEWS_BLOCKS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'ADVERCIO_NEWS_BLOCKS_URL', plugin_dir_url( __FILE__ ) );

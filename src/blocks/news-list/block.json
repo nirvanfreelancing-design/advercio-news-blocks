@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "advercio-news-blocks/news-list",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"title": "Advercio News List",
 	"category": "advercio-news-blocks",
 	"description": "Compact rows with the image on the left or right, date, category and excerpt.",

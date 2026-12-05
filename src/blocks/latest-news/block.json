@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "advercio-news-blocks/latest-news",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"title": "Advercio Latest News",
 	"category": "advercio-news-blocks",
 	"description": "Latest articles in a grid, list or compact layout with category filter tabs, pagination or a load-more button.",

@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "advercio-news-blocks/special-news",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"title": "Advercio Special News",
 	"category": "advercio-news-blocks",
 	"description": "Special coverage section: campaign banner, special label and a hand-picked or labelled article collection.",
