@@ -15,9 +15,9 @@ Nothing in the core plugin was modified.
 
 The brief calls the core plugin **"VSK News Core"**. The plugin that exists is named
 **"Advercio News Core"** (slug `advercio-news-core`, text domain `advercio-news-core`,
-function prefix `advercio_news_core_`). There is no plugin, constant or function
-named "VSK News Core". Advercio News Blocks integrates with Advercio News Core under
-its real names. Please confirm this is the plugin meant by "VSK News Core".
+function prefix `advercio_news_core_`). The project owner confirmed on 2026-12-05 that
+these are the same plugin. Advercio News Blocks integrates with it under its real names;
+there is no separate "VSK News Core" to support.
 
 ## What the core plugin provides
 
