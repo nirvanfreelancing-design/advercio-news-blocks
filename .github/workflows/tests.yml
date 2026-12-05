@@ -98,7 +98,7 @@ jobs:
         with:
           php-version: '8.2'
           coverage: none
-          tools: composer:v2
+          tools: composer:v2, wp-cli
       - name: Versions agree
         run: bin/check-version.sh
       - uses: actions/download-artifact@v4
@@ -113,7 +113,7 @@ jobs:
           done
           test -f build/editor.js && test -f build/editor.asset.php && test -f build/style-common.css
       - name: Build ZIP from the built assets
-        run: SKIP_BUILD=1 bin/build-zip.sh
+        run: SKIP_BUILD=1 REQUIRE_POT=1 bin/build-zip.sh
       - name: Inspect ZIP contents
         run: |
           unzip -Z1 dist/advercio-news-blocks.zip > files.txt
@@ -121,6 +121,10 @@ jobs:
           grep -qx 'advercio-news-blocks/vendor/autoload.php' files.txt
           grep -q '^advercio-news-blocks/vendor/yahnis-elsts/plugin-update-checker/' files.txt
           grep -q '^advercio-news-blocks/build/blocks/latest-news/block.json$' files.txt
+          grep -qx 'advercio-news-blocks/languages/advercio-news-blocks.pot' files.txt
+          unzip -p dist/advercio-news-blocks.zip advercio-news-blocks/languages/advercio-news-blocks.pot > plugin.pot
+          echo "Translation template: $(grep -c '^msgid "' plugin.pot) strings"
+          grep -q 'msgid "Breaking News"' plugin.pot
           if grep -vE '^advercio-news-blocks/' files.txt; then echo "::error::Files outside the root folder"; exit 1; fi
           if grep -E '^advercio-news-blocks/((src|tests|node_modules|bin|docs)/|(package(-lock)?\.json|composer\.(json|lock)|phpunit\.xml\.dist|phpcs\.xml\.dist|phpstan\.neon\.dist|webpack\.config\.js)$)|\.map$' files.txt; then
             echo "::error::Development files in the ZIP"; exit 1

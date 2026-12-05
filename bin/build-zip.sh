@@ -12,6 +12,8 @@
 # Usage:   bin/build-zip.sh            # builds assets, then the ZIP
 #          SKIP_BUILD=1 bin/build-zip.sh   # reuse an existing build/
 # Extra Composer flags may be passed in COMPOSER_FLAGS (e.g. --prefer-source).
+# With WP-CLI installed, languages/advercio-news-blocks.pot is generated from the
+# PHP, JavaScript and block.json sources; REQUIRE_POT=1 makes a missing WP-CLI an error.
 set -euo pipefail
 
 SLUG="advercio-news-blocks"
@@ -40,6 +42,21 @@ done
 mkdir -p "$TARGET"
 cp advercio-news-blocks.php uninstall.php readme.txt LICENSE "$TARGET/"
 cp -R includes assets languages "$TARGET/"
+
+# Translation template.
+if command -v wp >/dev/null 2>&1; then
+	wp i18n make-pot "$ROOT" "$TARGET/languages/$SLUG.pot" \
+		--slug="$SLUG" --domain="$SLUG" \
+		--exclude=node_modules,vendor,tests,build,dist,bin,docs \
+		--headers='{"Report-Msgid-Bugs-To":"https://github.com/nirvanfreelancing-design/advercio-news-blocks/issues"}' \
+		--allow-root
+	grep -q '^msgid "' "$TARGET/languages/$SLUG.pot" || { echo "Empty translation template." >&2; exit 1; }
+elif [ "${REQUIRE_POT:-0}" = "1" ]; then
+	echo "WP-CLI is required to generate the translation template." >&2
+	exit 1
+else
+	echo "WP-CLI not found: the ZIP will have no translation template." >&2
+fi
 
 # Compiled assets without source maps.
 mkdir -p "$TARGET/build"

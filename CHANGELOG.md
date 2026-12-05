@@ -8,6 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Changed
 - The plugin ZIP no longer contains the empty JavaScript stubs (about 1 KB each) that the build creates for blocks without front-end scripts; they were never loaded.
 
+### Added
+- Translation template `languages/advercio-news-blocks.pot` (generated during the build) for translating the plugin, for example into Hindi.
+
 ## [1.0.0] - 2026-12-04
 
 First release.

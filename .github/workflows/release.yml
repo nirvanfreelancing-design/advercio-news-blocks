@@ -82,10 +82,10 @@ jobs:
         with:
           php-version: '8.2'
           coverage: none
-          tools: composer:v2
+          tools: composer:v2, wp-cli
       - run: npm ci
       - name: Build production ZIP (runs npm run build)
-        run: bin/build-zip.sh
+        run: REQUIRE_POT=1 bin/build-zip.sh
       - name: Release notes from CHANGELOG.md
         run: |
           VERSION="${TAG#v}"
